@@ -69,8 +69,8 @@ const words = (s: string) => s.toLowerCase().split(/[^a-z0-9+#.]+/).filter((w) =
 export function matches(r: KitRow, q: SearchQuery): boolean {
   const want = [...words(q.role ?? ""), ...(q.skills ?? []).flatMap((s) => words(String(s)))];
   if (!want.length) return true;
-  const hay = new Set(words(`${r.role_title} ${r.skills.join(" ")} ${r.summary}`));
-  return want.some((w) => hay.has(w));
+  const hay = `${r.role_title} ${r.skills.join(" ")} ${r.summary}`.toLowerCase();
+  return want.some((w) => hay.includes(w)); // "engineer" also finds "Engineering Manager"
 }
 
 export function createKit(cfg: KitConfig) {
