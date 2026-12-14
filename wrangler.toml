@@ -1,0 +1,13 @@
+name = "frontline-connector"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+
+# Non-secret settings. Put KIT_KEY and your data credentials in secrets:
+#   npx wrangler secret put KIT_KEY
+#   npx wrangler secret put GOOGLE_SERVICE_ACCOUNT_KEY   (or NOTION_TOKEN, AIRTABLE_TOKEN, FEED_TOKEN)
+[vars]
+KIT_NAME = "Your Agency"
+SOURCE_TYPE = "google_sheets"
+GOOGLE_SHEET_ID = "paste the sheet link or id"
+GOOGLE_SHEET_TAB = "Candidates"
+GOOGLE_SERVICE_ACCOUNT_EMAIL = "your-reader@your-project.iam.gserviceaccount.com"

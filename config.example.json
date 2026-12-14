@@ -1,0 +1,12 @@
+{
+  "name": "Your Agency",
+  "key": "make-this-a-long-random-string-of-at-least-24-characters",
+  "source": {
+    "type": "notion",
+    "database_id": "https://www.notion.so/yourworkspace/0123456789abcdef0123456789abcdef",
+    "token": "ntn_your_integration_secret",
+    "columns": { "role_title": "Position", "id": "Candidate ID" }
+  },
+  "hide": ["cv_text"],
+  "event_webhook": "https://hooks.example.com/frontline-events"
+}

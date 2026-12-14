@@ -1,0 +1,25 @@
+{
+  "name": "frontline-agency-connector",
+  "version": "1.0.0",
+  "description": "Connect your candidate database to Frontline. You host it, you own the keys.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild src/node.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/node.js --external:postgres",
+    "typecheck": "tsc -p . --noEmit",
+    "start": "node dist/node.js",
+    "dev": "tsx src/node.ts",
+    "check": "tsx scripts/check.ts",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "postgres": "^3.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0",
+    "esbuild": "^0.24.0"
+  }
+}
