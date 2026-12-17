@@ -65,9 +65,16 @@ async function sha256Hex(s: string): Promise<string> {
 
 const words = (s: string) => s.toLowerCase().split(/[^a-z0-9+#.]+/).filter((w) => w.length > 1);
 
-// Loose match: any role word or skill appears in the candidate's role, skills or summary. Frontline ranks.
+// "marketer" → "market" so it also finds "Marketing"; "developer" → "develop" finds "Development".
+const stem = (w: string) => {
+  for (const suf of ["ers", "ing", "ment", "er", "s"]) if (w.endsWith(suf) && w.length - suf.length >= 4) return w.slice(0, -suf.length);
+  return w;
+};
+
+// Loose match: any role word or skill (stemmed) appears in the candidate's role, skills or summary.
+// Deliberately generous; Frontline decides relevance and ranks.
 export function matches(r: KitRow, q: SearchQuery): boolean {
-  const want = [...words(q.role ?? ""), ...(q.skills ?? []).flatMap((s) => words(String(s)))];
+  const want = [...words(q.role ?? ""), ...(q.skills ?? []).flatMap((s) => words(String(s)))].map(stem);
   if (!want.length) return true;
   const hay = `${r.role_title} ${r.skills.join(" ")} ${r.summary}`.toLowerCase();
   return want.some((w) => hay.includes(w)); // "engineer" also finds "Engineering Manager"
