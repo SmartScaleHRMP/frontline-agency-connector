@@ -14,6 +14,7 @@ export type KitRow = {
   salary_max_eur: number | null;
   years_experience: number;
   summary: string;
+  work_preference: string | null;
   agency_assessment: string;
   consented: boolean;
   recent_employers: string[];
@@ -40,6 +41,7 @@ export const ALIASES: Record<Field, string[]> = {
   salary_max_eur: ["salarymaxEUR", "salarymax", "maxsalary", "salaryto"].map((s) => s.toLowerCase()),
   years_experience: ["yearsexperience", "years", "experience", "yearsofexperience"],
   summary: ["summary", "anonymisedsummary", "anonymizedsummary", "profile"],
+  work_preference: ["workpreference", "worksetup", "workmode", "onsite", "relocation", "worklocation"],
   agency_assessment: ["agencyassessment", "assessment"],
   consented: ["consented", "consent"],
   recent_employers: ["recentemployers", "employers", "lastemployers"],
@@ -118,7 +120,7 @@ export function parseRows(values: unknown[][], columns: Partial<Record<Field, st
     if (id && seen.has(id)) problems.push("duplicate id");
     const summary = cell(row, "summary");
     const assessment = cell(row, "agency_assessment");
-    if (PII.test(summary) || PII.test(assessment) || PII.test(role)) problems.push("summary or assessment contains contact details");
+    if (PII.test(summary) || PII.test(assessment) || PII.test(role) || PII.test(cell(row, "work_preference"))) problems.push("summary or assessment contains contact details");
     if (!cell(row, "email") && !cell(row, "linkedin_url")) problems.push("no email or LinkedIn (needed for the intro)");
     if (id) seen.add(id);
     out.push({
@@ -133,6 +135,7 @@ export function parseRows(values: unknown[][], columns: Partial<Record<Field, st
       salary_max_eur: num(cell(row, "salary_max_eur")),
       years_experience: num(cell(row, "years_experience")) ?? 0,
       summary,
+      work_preference: cell(row, "work_preference") || null,
       agency_assessment: assessment,
       consented: yes(cell(row, "consented"), true),
       recent_employers: list(cell(row, "recent_employers")),

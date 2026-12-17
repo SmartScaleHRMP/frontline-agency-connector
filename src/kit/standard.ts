@@ -20,6 +20,8 @@ export type Profile = {
   salary_max_eur: number | null;
   years_experience: number;
   summary: string;
+  /** Optional: on-site, hybrid or relocation limits, e.g. "Hybrid in Munich, 2 days on site; won't relocate". */
+  work_preference?: string;
   person_key?: string;
 };
 
@@ -51,7 +53,7 @@ export type AgencyEvent = {
 
 export const PROFILE_FIELDS = [
   "id", "role_title", "seniority", "skills", "location", "remote_ok", "availability",
-  "salary_min_eur", "salary_max_eur", "years_experience", "summary", "person_key",
+  "salary_min_eur", "salary_max_eur", "years_experience", "summary", "work_preference", "person_key",
 ] as const;
 
 export const LEVEL_FIELDS: Record<Level, readonly string[]> = {
@@ -101,6 +103,8 @@ export function toProfile(c: Record<string, unknown>): Profile {
     years_experience: num(c["years_experience"]) ?? 0,
     summary: str(c["summary"]),
   };
+  const wp = str(c["work_preference"]);
+  if (wp) p.work_preference = wp.slice(0, 300);
   if (typeof c["person_key"] === "string" && /^[0-9a-f]{64}$/.test(c["person_key"])) p.person_key = c["person_key"];
   return p;
 }

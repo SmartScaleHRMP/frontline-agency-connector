@@ -51,6 +51,7 @@ Returns `{ "candidates": [Profile, …] }`. Frontline ranks the results itself, 
 | `salary_min_eur`, `salary_max_eur` | number \| null | Annual gross |
 | `years_experience` | number | |
 | `summary` | string | 2–3 sentences, anonymised |
+| `work_preference` | string, optional | On-site, hybrid and relocation limits, e.g. "Hybrid in Munich, 2 office days; not open to relocation". Shown to companies before they accept the fee terms; without it they see "not stated". In a sheet, a column named Work preference or Work setup. |
 | `person_key` | string, optional | SHA-256 hex of the lower-cased email. Lets Frontline show a person once when two agencies list them. |
 
 Profiles must never contain names, email addresses, phone numbers, URLs or employer names.
